@@ -1,17 +1,17 @@
 ---
-title: Shader 编程学习之路 -- 临摹
+title: Shader 編程學習之路 -- 臨摹
 date: 2022-10-10 10:50:00
 tags: [Shader, Programming]
 categories:
-  - 计算机图形学
+  - 計算機圖形學
 ---
 
-本文主要是积累一些自己编写的 Shader 习题示例。主要采用 vscode + shadertoy 扩展工具来实现，使用 GLSL 语言编写，不定期更新。
+本文主要是積累一些自己編寫的 Shader 習題示例。主要采用 vscode + shadertoy 擴展工具來實現，使用 GLSL 語言編寫，不定期更新。
 
 <!-- more -->
-## 参考资料
+## 參考資料
 
-本文的参考资料为：  
+本文的參考資料為：  
 1.[《The Book of Shaders》](https://thebookofshaders.com/)
 2.[《Nathan Vaughn 的 shader 教程》](https://inspirnathan.com/topics/shaders/)
 
@@ -21,7 +21,7 @@ categories:
 
 ![](/image/2022/shader-learn/PietMondria.png)
 
-这个图案是该教程[形状](https://thebookofshaders.com/07/?lan=ch)这一章节展示的示例，我将它实现以用作绘制矩形的练习，代码如下：
+這個圖案是該教程[形狀](https://thebookofshaders.com/07/?lan=ch)這一章節展示的示例，我將它實現以用作繪製矩形的練習，代碼如下：
 
 ``` GLSL
 vec3 red = vec3(0.71, 0.14, 0.15);
@@ -30,12 +30,12 @@ vec3 blue = vec3(0.0, 0.36, 0.6);
 vec3 black = vec3(0.12, 0.14, 0.15);
 
 /*
- * 绘制矩形
+ * 繪製矩形
  *
- * st 当前 frag 归一化坐标
- * l 矩形长度
+ * st 當前 frag 歸一化座標
+ * l 矩形長度
  * h 矩形高度
- * center 矩形中心点
+ * center 矩形中心點
  */
 float rect(vec2 st, float l, float h, vec2 center) {
     float tl = (1.0 - l) * 0.5;
@@ -53,17 +53,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     vec2 st = fragCoord / iResolution.xy;
     vec3 back = vec3(0.96, 0.93, 0.87);
 
-    // 先混合背景色和主色块
+    // 先混合背景色和主色塊
     back = mix(back, red, rect(st, 0.2, 0.4, vec2(0.1, 0.2)));
     back = mix(back, yellow, rect(st, 0.05, 0.4, vec2(0.975, 0.2)));
     back = mix(back, blue, rect(st, 0.3, 0.1, vec2(0.85, 0.95)));
 
-    // 接下来是几个覆盖的黑色线条 横向
+    // 接下來是幾個覆蓋的黑色線條 橫向
     back = mix(back, black, rect(st, 1.0, 0.035, vec2(0.5, 0.2)));
     back = mix(back, black, rect(st, 1.0, 0.035, vec2(0.5, 0.4)));
     back = mix(back, black, rect(st, 0.8, 0.03, vec2(0.6, 0.9)));
 
-    // 纵向
+    // 縱向
     back = mix(back, black, rect(st, 0.025, 0.4, vec2(0.06, 0.2)));
     back = mix(back, black, rect(st, 0.03, 1.0, vec2(0.2, 0.5)));
     back = mix(back, black, rect(st, 0.03, 1.0, vec2(0.7, 0.5)));
@@ -72,11 +72,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-非常的简单，主要是矩形绘制和 mix 函数的应用。
+非常的簡單，主要是矩形繪製和 mix 函數的應用。
 
-### 2.画圆
+### 2.畫圓
 
-效果如图所示：
+效果如圖所示：
 ![](/image/2022/shader-learn/Circle.png)
 
 ``` GLSL
@@ -91,9 +91,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-直接通过 distance 函数配合 smoothstep 绘制一个边界模糊的圆。
+直接通過 distance 函數配合 smoothstep 繪製一個邊界模糊的圓。
 
-### 3.画正方形（通过shaderToy这个平台）
+### 3.畫正方形（通過shaderToy這個平臺）
 
 ![](/image/2022/shader-learn/react.jpg)
 
@@ -113,9 +113,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-绘制矩形主要运用了 max(abs(x), abs(y)) =  r / 2 这个关系，其中 r 为矩形边长。
+繪製矩形主要運用了 max(abs(x), abs(y)) =  r / 2 這個關係，其中 r 為矩形邊長。
 
-### 4.边缘模糊的圆环
+### 4.邊緣模糊的圓環
 
 ![](/image/2022/shader-learn/CircleRing.png)
 
@@ -138,14 +138,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-使用 smoothstep 来代替 if 语句。
+使用 smoothstep 來代替 if 語句。
 
-### 5.奥运五环
+### 5.奧運五環
 
 ![](/image/2022/shader-learn/Olympic.png)
 
 ``` GLSL
-// 圆环，r 为半径，offset 为圆心偏移量
+// 圓環，r 為半徑，offset 為圓心偏移量
 float circleRing(vec2 st, float r, vec2 offset)
 {
     vec2 pos = st - offset;
@@ -154,7 +154,7 @@ float circleRing(vec2 st, float r, vec2 offset)
     return sdf;
 }
 
-// 矩形，l 为长，h为高，中心点 (0, 0)
+// 矩形，l 為長，h為高，中心點 (0, 0)
 float rect(vec2 st, float l, float h) 
 {
     float horizontal = 1.0 - smoothstep(l - 0.01, l, abs(st.x));
@@ -177,7 +177,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 
     vec3 back = vec3(0.0);
 
-    // 奥运五环
+    // 奧運五環
     back = mix(back, vec3(1.0), rect(st, 0.4, 0.3));
     back = mix(back, blue, circleRing(st, 0.1, vec2(-0.15, 0.08)));
     back = mix(back, black, circleRing(st, 0.1, vec2(0.0, 0.08)));
@@ -189,10 +189,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-这个图案主要运用 mix 混合函数来实现，由于是纯 2D 表示，所以并没有考虑深度。也可以先单纯采用距离场的方式计算出图形的位置关系，然后再混合，这样也可以得出相同的图案：
+這個圖案主要運用 mix 混合函數來實現，由於是純 2D 表示，所以並沒有考慮深度。也可以先單純采用距離場的方式計算出圖形的位置關係，然後再混合，這樣也可以得出相同的圖案：
 
 ``` GLSL
-// 圆环，r 为外圈半径，offset 为圆心偏移量
+// 圓環，r 為外圈半徑，offset 為圓心偏移量
 float circleRing(vec2 st, float r, vec2 offset)
 {
     vec2 pos = st - offset;
@@ -235,7 +235,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     float sdf5 = circleRing(st, 0.1, vec2(-0.08, -0.04));
     float sdf6 = circleRing(st, 0.1, vec2(0.08, -0.04));
 
-    // 奥运五环
+    // 奧運五環
     back = mix(back, vec3(1.0), 1.0 - smoothstep(0.0, 0.008, sdf1));
     back = mix(back, blue, 1.0 - smoothstep(0.0, 0.008, sdf2));
     back = mix(back, black, 1.0 - smoothstep(0.0, 0.008, sdf3));
@@ -246,17 +246,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-这样更加简洁一些，更少地调用 smoothstep 这些内置函数。
+這樣更加簡潔一些，更少地調用 smoothstep 這些內置函數。
 
-### 6.图案的关系处理
+### 6.圖案的關係處理
 
 #### 6.1求交集
 
-两个图形求交集，效果如下：
+兩個圖形求交集，效果如下：
 ![](/image/2022/shader-learn/Intersection.png)
 
 ``` GLSL
-// 圆环，r 为外圈半径，offset 为圆心偏移量
+// 圓環，r 為外圈半徑，offset 為圓心偏移量
 float circleRing(vec2 st, float r, vec2 offset)
 {
     vec2 pos = st - offset;
@@ -295,11 +295,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-我们分别用三种颜色表示图形，较亮的那一部分为两图形的交集。求交集使用的函数是 max。
+我們分別用三種顏色表示圖形，較亮的那一部分為兩圖形的交集。求交集使用的函數是 max。
 
-#### 6.2求并集
+#### 6.2求並集
 
-两个图形求交集，效果如下：
+兩個圖形求交集，效果如下：
 ![](/image/2022/shader-learn/Union.png)
 
 ``` GLSL
@@ -320,11 +320,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-只需要调用 min 函数即可实现。
+只需要調用 min 函數即可實現。
 
-#### 6.3求补集
+#### 6.3求補集
 
-两个图形求交集，效果如下：
+兩個圖形求交集，效果如下：
 ![](/image/2022/shader-learn/Comp.png)
 
 ``` GLSL
@@ -345,7 +345,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-直接对圆环距离场取负即可。用这个关系我们可以取矩形和环形补集的交集，可以得到如下图案：
+直接對圓環距離場取負即可。用這個關係我們可以取矩形和環形補集的交集，可以得到如下圖案：
 
 ![](/image/2022/shader-learn/Sub.png)
 
@@ -353,9 +353,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 float sdf = max(-d1, d2);
 ```
 
-#### 6.4XOR 异或关系
+#### 6.4XOR 異或關係
 
-根据异或关系 “同 0 异 1” 的原则，我们可以推断出两个图形异或的结果为其相交部分被去除：
+根據異或關係 “同 0 異 1” 的原則，我們可以推斷出兩個圖形異或的結果為其相交部分被去除：
 
 ![](/image/2022/shader-learn/Xor.png)
 
@@ -378,16 +378,16 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-分别取圆环和矩形各自的补集相交，然后将结果合并即可。用逻辑关系表示为 A xor B = (A and not B) or (not A and B)，当然不止有这一种实现方法，读者自行探索。
+分別取圓環和矩形各自的補集相交，然後將結果合併即可。用邏輯關係表示為 A xor B = (A and not B) or (not A and B)，當然不止有這一種實現方法，讀者自行探索。
 
-#### 6.5平滑接缝
+#### 6.5平滑接縫
 
-有时候我们可以通过特殊的函数将两个图形的交接处变得更平滑：
+有時候我們可以通過特殊的函數將兩個圖形的交接處變得更平滑：
 
 ![](/image/2022/shader-learn/Smoothxor.png)
 
 ``` GLSL
-// a 和 b 分别为两个图形的有向距离场，k 为平滑因子
+// a 和 b 分別為兩個圖形的有向距離場，k 為平滑因子
 float smin(float a, float b, float k) {
   float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
   return mix(b, a, h) - k * h * (1.0 - h);
@@ -416,9 +416,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-将原有的 max 和 min 替换为 smax 和 smin 即可实现效果。这两个函数直接取自 Nathan Vaughn 的博客 中实现的算法，数学原理暂不理解，还需要慢慢研究。
+將原有的 max 和 min 替換為 smax 和 smin 即可實現效果。這兩個函數直接取自 Nathan Vaughn 的博客 中實現的算法，數學原理暫不理解，還需要慢慢研究。
 
-#### 6.6轴对称
+#### 6.6軸對稱
 
 ![](/image/2022/shader-learn/SymX.png)
 
@@ -446,7 +446,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-轴对称操作的非常简单，直接将输入坐标的 x 值取负，然后就可以得到关于 x 轴对称的图形，然后使用 min 取并集即可获得结果。还有另一种方法，直接对输入的坐标 st 的 x 值取绝对值 abs(st.x)，这样可以直接得到以下的效果：
+軸對稱操作的非常簡單，直接將輸入座標的 x 值取負，然後就可以得到關於 x 軸對稱的圖形，然後使用 min 取並集即可獲得結果。還有另一種方法，直接對輸入的座標 st 的 x 值取絕對值 abs(st.x)，這樣可以直接得到以下的效果：
 
 ![](/image/2022/shader-learn/Sym.png)
 
@@ -469,11 +469,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-不过这样做会切除该图形在对称象限的那部分。
+不過這樣做會切除該圖形在對稱象限的那部分。
 
-### 7.画心形
+### 7.畫心形
 
-最简单的心形我们采用 (x^2 + y^2 - 1)^3 - x^2 * y^3 = 0 这个公式来构造距离场：
+最簡單的心形我們采用 (x^2 + y^2 - 1)^3 - x^2 * y^3 = 0 這個公式來構造距離場：
 
 ![](/image/2022/shader-learn/Heart.png)
 
@@ -483,7 +483,7 @@ float heart(vec2 st, float size, vec2 offset)
 {
     vec2 pos = st - offset;
 
-    // 直接计算距离场
+    // 直接計算距離場
     float xx = dot(pos.x, pos.x);
     float yy = dot(pos.y, pos.y);
     float yyy = pos.y * yy;
@@ -506,14 +506,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-比较奇怪的是这个形状无法使用 smoothstep 来消除锯齿，可能是不规则图形的缘故，可能需要更高深的插值技巧，有待研究。
+比較奇怪的是這個形狀無法使用 smoothstep 來消除鋸齒，可能是不規則圖形的緣故，可能需要更高深的插值技巧，有待研究。
 
 ### 8.五角星
 
 ![](/image/2022/shader-learn/Star5.png)
 
 ``` GLSL
-// 绘制五角星，同样出自 Inigo Quilez 的网站
+// 繪製五角星，同樣出自 Inigo Quilez 的網站
 float sdStar5(vec2 st, float r, float rf)
 {
     const vec2 k1 = vec2(0.809016994375, -0.587785252292);
@@ -541,74 +541,18 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-五角星的实现同样出自 [IQ](https://iquilezles.org/articles/) 的博客，原理暂时没搞明白，不过有了这个实现，可以很轻松地绘制一面五星红旗：
-
-![](/image/2022/shader-learn/Flag.png)
-
-``` GLSL
-// 绘制五角星，同样出自 Inigo Quilez 的网站
-float sdStar5(vec2 st, float r, float rf, vec2 offset)
-{
-    const vec2 k1 = vec2(0.809016994375, -0.587785252292);
-    const vec2 k2 = vec2(-k1.x, k1.y);
-
-    st -= offset;
-
-    st.x = abs(st.x);
-    st -= 2.0 * max(dot(k1, st), 0.0) * k1;
-    st -= 2.0 * max(dot(k2, st), 0.0) * k2;
-    st.x = abs(st.x);
-    st.y -= r;
-
-    vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0, 1);
-    float h = clamp(dot(st, ba) / dot(ba, ba), 0.0, r);
-    return length(st - ba * h) * sign(st.y * ba.x - st.x * ba.y);
-}
-
-// 绘制矩形
-float sdBox(vec2 st)
-{
-    float sdf = max(abs(st.x) - 1.0, abs(st.y) - 0.7);
-    return sdf;
-}
-
-void mainImage(out vec4 fragColor, in vec2 fragCoord)
-{
-    vec2 st = fragCoord / iResolution.xy;
-    st.x *= (iResolution.x / iResolution.y);
-    st = 2.0 * st - 1.0;
-
-    float star1 = sdStar5(st, 0.2, 0.4, vec2(-0.7, 0.2));
-    float star2 = sdStar5(st, 0.06, 0.4, vec2(-0.35, 0.5));
-    float star3 = sdStar5(st, 0.06, 0.4, vec2(-0.3, 0.3));
-    float star4 = sdStar5(st, 0.06, 0.4, vec2(-0.3, 0.1));
-    float star5 = sdStar5(st, 0.06, 0.4, vec2(-0.35, -0.1));
-    float star = min(star1, star2);
-    star = min(star, star3);
-    star = min(star, star4);
-    star = min(star, star5);
-
-    float flag = sdBox(st);
-
-    vec3 back = vec3(1.0 - smoothstep(0.0, 0.02, flag), 0.0, 0.0);
-    back = mix(back, vec3(1.0, 1.0, 0.0), 1.0 - smoothstep(0.0, 0.01, star));
-
-    fragColor = vec4(back, 1.0);
-}
-```
-
-### 9.线段
+### 9.線段
 
 ![](/image/2022/shader-learn/Line.png)
 
 ``` GLSL
-// 线段距离场，w 为线段宽度
+// 線段距離場，w 為線段寬度
 float line(vec2 p, vec2 a, vec2 b, float w)
 {
     vec2 ap = p - a;
     vec2 ab = b - a;
 
-    // |t| / |ab| 结果必然小于 1.0
+    // |t| / |ab| 結果必然小於 1.0
     float t = clamp(dot(ap, ab) / dot(ab, ab), 0.0, 1.0);
     vec2 at = t * ab;
     float sdf = length(ap - at);
@@ -629,9 +573,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-利用向量的方式来求任意一点到线段的距离。
+利用向量的方式來求任意一點到線段的距離。
 
-### 10.贝赛尔曲线
+### 10.貝賽爾曲線
 
 ![](/image/2022/shader-learn/Bezier.png)
 
@@ -640,8 +584,8 @@ float dot2(vec2 v) {
     return dot(v, v);
 }
 
-// 贝塞尔曲线 f(u) = p0 * (1 - u) ^ 2 + 2 * p1 * u * (1 - u) + p2 * u ^ 2
-// A、p1 和 p2 分别三个控制点
+// 貝塞爾曲線 f(u) = p0 * (1 - u) ^ 2 + 2 * p1 * u * (1 - u) + p2 * u ^ 2
+// A、p1 和 p2 分別三個控制點
 float bezier(vec2 pos, vec2 p0, vec2 p1, vec2 p2)
 {
     vec2 a = p1 - p0;
@@ -691,9 +635,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 }
 ```
 
-贝塞尔曲线的 shader 实现直接引用自 [Inigo Quilez's](https://iquilezles.org/) 大神的实现，其中的数学原理还需要慢慢学习研究。
+貝塞爾曲線的 shader 實現直接引用自 [Inigo Quilez's](https://iquilezles.org/) 大神的實現，其中的數學原理還需要慢慢學習研究。
 
-### 11.棋盘纹理
+### 11.棋盤紋理
 
 ![](/image/2022/shader-learn/Check.png)
 
@@ -719,9 +663,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-使用 y = mod(x, 2.0) 来判断奇偶性。
+使用 y = mod(x, 2.0) 來判斷奇偶性。
 
-### 12.随机噪声
+### 12.隨機噪聲
 
 ![](/image/2022/shader-learn/Noise.png)
 
@@ -748,4 +692,4 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     fragColor = vec4(back, 1.0);
 }
 ```
-采用 y = fract(sin(x) * n) 来生成伪随机数。
+采用 y = fract(sin(x) * n) 來生成偽隨機數。
